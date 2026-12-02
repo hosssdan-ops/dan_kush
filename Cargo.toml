@@ -1,0 +1,18 @@
+# Ce fichier existe pour Render quand le service y est réglé sur « Rust » :
+# Render lance alors « cargo build --release », qui a besoin de lui.
+# Le site lui-même reste écrit en Python (app.py) ; le programme Rust ne fait que le démarrer.
+
+[package]
+name = "nouveau-site-dan"
+version = "1.0.0"
+edition = "2021"
+publish = false
+build = "build.rs"
+
+# Le lanceur est à la racine (et non dans un dossier src/) pour que tous les
+# fichiers Rust restent au même endroit que app.py.
+[[bin]]
+name = "nouveau-site-dan"
+path = "main.rs"
+
+[dependencies]

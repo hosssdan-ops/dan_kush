@@ -1,0 +1,3 @@
+# Seule dépendance, utilisée uniquement en ligne : le serveur qui fait tourner app.py chez l'hébergeur.
+# Sur votre ordinateur, le site se lance sans rien installer (python3 app.py).
+gunicorn>=23,<26

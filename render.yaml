@@ -1,0 +1,23 @@
+# Recette de mise en ligne lue par Render (render.com) : « New » → « Blueprint » → ce dépôt.
+#
+# Le disque ci-dessous conserve vos photos et le compteur de visites.
+# Render ne propose de disque que sur ses offres payantes : environ 7 $ par mois
+# pour le service, plus 0,25 $ par mois pour 1 Go de disque.
+#
+# Sans disque (offre gratuite), Render efface les photos et le compteur à chaque
+# redémarrage, y compris après 15 minutes sans visite. Pour essayer quand même
+# gratuitement : ajoutez la ligne « plan: free » sous « region » et supprimez
+# tout le bloc « disk ». L'admin affichera alors un avertissement.
+
+services:
+  - type: web
+    name: nouveau-site-dan
+    runtime: python
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:application --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120
+    healthCheckPath: /sante
+    disk:
+      name: donnees
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
