@@ -470,9 +470,26 @@ def statistiques(cx, nombre_de_jours=14):
 # ────────────────────────────────────── Pages ──────────────────────────────────────
 
 
+FICHIERS_STATIQUES = ("site.css", "site.js", "admin.css", "admin.js")
+
+
+def dossier_statique(nom):
+    """Dossier où se trouve un fichier du site : `static/`, ou à défaut à côté de app.py.
+
+    Le second cas arrive quand les fichiers ont été déposés « à plat » chez l'hébergeur,
+    sans leur dossier `static`. Seuls les quatre fichiers attendus sont servis.
+    """
+    if nom not in FICHIERS_STATIQUES:
+        return None
+    for dossier in (DOSSIER_STATIQUE, ICI):
+        if os.path.isfile(os.path.join(dossier, nom)):
+            return dossier
+    return None
+
+
 def version(fichier):
     try:
-        return str(int(os.path.getmtime(os.path.join(DOSSIER_STATIQUE, fichier))))
+        return str(int(os.path.getmtime(os.path.join(dossier_statique(fichier) or DOSSIER_STATIQUE, fichier))))
     except OSError:
         return "0"
 
@@ -645,10 +662,11 @@ def traiter(requete):
     if chemin.startswith("/static/") and methode in ("GET", "HEAD"):
         nom = chemin[len("/static/"):]
         extension = os.path.splitext(nom)[1]
-        if not re.match(r"^[a-z0-9-]+\.[a-z]+$", nom) or extension not in TYPES_STATIQUES:
+        dossier = dossier_statique(nom)
+        if dossier is None or extension not in TYPES_STATIQUES:
             raise Erreur(404, "introuvable", "Introuvable.")
         cache = "public, max-age=31536000, immutable" if requete.environ.get("QUERY_STRING") else "no-cache"
-        return servir_fichier(DOSSIER_STATIQUE, nom, TYPES_STATIQUES[extension], cache, requete)
+        return servir_fichier(dossier, nom, TYPES_STATIQUES[extension], cache, requete)
 
     if chemin.startswith("/photos/") and methode in ("GET", "HEAD"):
         nom = chemin[len("/photos/"):]
