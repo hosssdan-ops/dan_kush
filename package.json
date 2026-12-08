@@ -1,0 +1,14 @@
+{
+  "name": "boutique-telegram-miniapp",
+  "version": "2.2.0",
+  "description": "Mini-app Telegram boutique néon : vidéo d'ouverture, meilleure offre, stock, vente au gramme ou à la pièce, panier, news, notifications, commandes WhatsApp ou Signal, statistiques de visites, fichier clients exportable",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
